@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same paths as branding/logo.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M26.8,60A28,8 -16 0 1 80.6,44.5"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#38BDF8"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M42,39H66A9,9 0 0 1 75,48V63A9,9 0 0 1 66,72H63C58.5,72 58,65.5 54,65.5C50,65.5 49.5,72 45,72H42A9,9 0 0 1 33,63V48A9,9 0 0 1 42,39Z" />
+    <path
+        android:pathData="M26.8,60A28,8 -16 0 0 80.6,44.5"
+        android:strokeColor="#0B1120"
+        android:strokeWidth="7" />
+    <path
+        android:pathData="M26.8,60A28,8 -16 0 0 80.6,44.5"
+        android:strokeColor="#38BDF8"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="#8B5CF6"
+        android:pathData="M76.4,44.5a4.2,4.2 0 1 0 8.4,0a4.2,4.2 0 1 0 -8.4,0Z" />
+</vector>

@@ -1,0 +1,38 @@
+name: Problema / Bug report
+description: Algo não funciona no OrbitBox VR
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: O que aconteceu? / What happened?
+      description: O que você fez, o que esperava e o que viu. / Steps, expected and actual result.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versão do OrbitBox VR / Version
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Celular e Android / Phone and Android version
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Windows e placa de vídeo / Windows and graphics card
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Conexão / Connection
+      options: [Cabo USB / USB cable, Wi-Fi]
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Registros / Logs
+      description: >-
+        Arraste os arquivos exportados no PC (Configurações) e no celular (Diagnóstico). Leia antes de enviar.
+        / Attach the files exported on the PC (Settings) and on the phone (Diagnostics). Read them first.

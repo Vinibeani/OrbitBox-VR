@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="back">#0B1120</color>
+    <color name="surface">#0F172A</color>
+    <color name="raised">#1A2540</color>
+    <color name="line">#1E2A45</color>
+    <color name="track">#475569</color>
+    <color name="text">#F8FAFC</color>
+    <color name="muted">#94A3B8</color>
+    <color name="accent">#38BDF8</color>
+    <color name="on_accent">#0B1120</color>
+    <color name="violet">#8B5CF6</color>
+    <color name="good">#4ADE80</color>
+    <color name="bad">#FB7185</color>
+    <bool name="light">false</bool>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light theme; values-night has the dark one. Same tones as windows/Look.cs. -->
+    <color name="deep">#0B1120</color>
+    <color name="back">#F8FAFC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="raised">#E8EEF6</color>
+    <color name="line">#DCE4EE</color>
+    <color name="track">#94A3B8</color>
+    <color name="text">#0B1120</color>
+    <color name="muted">#52617A</color>
+    <color name="accent">#0369A1</color>
+    <color name="on_accent">#F8FAFC</color>
+    <color name="violet">#7C3AED</color>
+    <color name="good">#15803D</color>
+    <color name="bad">#BE123C</color>
+    <bool name="light">true</bool>
+</resources>

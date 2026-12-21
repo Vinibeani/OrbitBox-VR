@@ -1,0 +1,6 @@
+[submodule "android/ALVR"]
+	path = android/ALVR
+	url = https://github.com/alvr-org/ALVR
+[submodule "android/third_party/json"]
+	path = android/third_party/json
+	url = https://github.com/nlohmann/json

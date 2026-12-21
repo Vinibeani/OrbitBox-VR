@@ -1,0 +1,37 @@
+name: Prepare release
+
+# Builds everything and leaves a draft release; a person reviews and publishes it. Once published, the
+# installed programs offer it as an update.
+# The version is the one in android/version.properties.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    secrets:
+      KEYSTORE: ${{ secrets.KEYSTORE }}
+      STORE: ${{ secrets.STORE }}
+      KEY: ${{ secrets.KEY }}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: OrbitBoxVR
+          path: dist
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^VERSION_NAME=//p' android/version.properties)
+          # The first section of the changelog is this version's.
+          awk '/^## /{n++} n==1' CHANGELOG.md > notes.md
+          gh release create "v$version" dist/* --target "$GITHUB_SHA" --draft \
+            --title "OrbitBox VR $version" --notes-file notes.md

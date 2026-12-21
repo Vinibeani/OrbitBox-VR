@@ -1,0 +1,156 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 6f95f24a..5c417abb 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -6374,8 +6374,6 @@ dependencies = [
+ [[package]]
+ name = "wgpu-hal"
+ version = "24.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5a782e5056b060b0b4010881d1decddd059e44f2ecd01e2db2971b48ad3627e5"
+ dependencies = [
+  "android_system_properties",
+  "arrayvec",
+diff --git a/Cargo.toml b/Cargo.toml
+index d471a4a1..2dd4dc59 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -25,6 +25,10 @@ alvr_session = { path = "alvr/session" }
+ alvr_sockets = { path = "alvr/sockets" }
+ alvr_system_info = { path = "alvr/system_info" }
+ 
++# OrbitBox VR: shares the app's EGL context with ALVR's renderer, see patches/
++[patch.crates-io]
++wgpu-hal = { path = "../wgpu-hal-24.0.0" }
++
+ [profile.release]
+ debug = "limited"
+ strip = false
+diff --git a/alvr/client_core/src/c_api.rs b/alvr/client_core/src/c_api.rs
+index b69f7e92..a7c7147f 100644
+--- a/alvr/client_core/src/c_api.rs
++++ b/alvr/client_core/src/c_api.rs
+@@ -18,9 +18,10 @@ use alvr_graphics::{
+     compute_target_view_resolution, GraphicsContext, LobbyRenderer, LobbyViewParams,
+     StreamRenderer, StreamViewParams,
+ };
+-use alvr_packets::{ButtonEntry, ButtonValue, FaceData};
++use alvr_packets::{ButtonEntry, ButtonValue, FaceData, RealTimeConfig};
+ use alvr_session::{
+-    CodecType, FoveatedEncodingConfig, MediacodecPropType, MediacodecProperty, UpscalingConfig,
++    CodecType, FoveatedEncodingConfig, MediacodecPropType, MediacodecProperty, PassthroughMode,
++    UpscalingConfig,
+ };
+ use std::{
+     cell::RefCell,
+@@ -84,8 +85,10 @@ pub enum AlvrEvent {
+     DecoderConfig {
+         codec: AlvrCodec,
+     },
+-    // Unimplemented
+-    RealTimeConfig {},
++    // OrbitBox VR: recenter command sent by the PC panel, see recenter_command_from_config()
++    RealTimeConfig {
++        recenter_command: u32,
++    },
+ }
+ 
+ #[repr(C)]
+@@ -96,6 +99,15 @@ pub struct AlvrVideoFrameData {
+     buffer_size: u64,
+ }
+ 
++// OrbitBox VR: a phone in a viewer has no passthrough, and the stock streamer only forwards that setting
++// to the client. The PC panel uses its threshold as a command counter (integers are exact in f32).
++fn recenter_command_from_config(config: &RealTimeConfig) -> u32 {
++    match &config.passthrough {
++        Some(PassthroughMode::Blend { threshold, .. }) if *threshold >= 1.0 => *threshold as u32,
++        _ => 0,
++    }
++}
++
+ #[repr(C)]
+ #[derive(Clone, Copy)]
+ pub struct AlvrFov {
+@@ -380,7 +392,9 @@ pub extern "C" fn alvr_poll_event(out_event: *mut AlvrEvent) -> bool {
+                         },
+                     }
+                 }
+-                ClientCoreEvent::RealTimeConfig(_) => AlvrEvent::RealTimeConfig {},
++                ClientCoreEvent::RealTimeConfig(config) => AlvrEvent::RealTimeConfig {
++                    recenter_command: recenter_command_from_config(&config),
++                },
+             };
+ 
+             unsafe { *out_event = event };
+@@ -848,6 +862,11 @@ pub unsafe extern "C" fn alvr_render_lobby_opengl(
+             );
+         }
+     });
++    GRAPHICS_CONTEXT.with_borrow(|context| {
++        if let Some(context) = context {
++            context.finish();
++        }
++    });
+ }
+ 
+ /// view_params: array of 2
+@@ -896,6 +915,11 @@ pub unsafe extern "C" fn alvr_render_stream_opengl(
+             );
+         }
+     });
++    GRAPHICS_CONTEXT.with_borrow(|context| {
++        if let Some(context) = context {
++            context.finish();
++        }
++    });
+ }
+ 
+ // Decoder-related interface
+diff --git a/alvr/client_core/src/lib.rs b/alvr/client_core/src/lib.rs
+index 7af1711e..03032812 100644
+--- a/alvr/client_core/src/lib.rs
++++ b/alvr/client_core/src/lib.rs
+@@ -93,7 +93,7 @@ impl ClientCoreContext {
+         #[cfg(target_os = "android")]
+         {
+             dbg_client_core!("Getting permissions");
+-            alvr_system_info::try_get_permission(alvr_system_info::MICROPHONE_PERMISSION);
++            // OrbitBox VR: no microphone, so its permission is not requested
+             alvr_system_info::set_wifi_lock(true);
+         }
+ 
+diff --git a/alvr/client_core/src/video_decoder/android.rs b/alvr/client_core/src/video_decoder/android.rs
+index a8e70c2e..9ec550bb 100644
+--- a/alvr/client_core/src/video_decoder/android.rs
++++ b/alvr/client_core/src/video_decoder/android.rs
+@@ -406,9 +406,9 @@ pub fn video_decoder_split(
+     {
+         let mut decoder_lock = decoder_sink.lock();
+ 
+-        if decoder_lock.is_none() {
+-            // No spurious wakeups
+-            decoder_ready_notifier.wait(&mut decoder_lock);
++        // OrbitBox VR: if the codec fails to start nobody notifies, so also stop when the thread ends.
++        while decoder_lock.is_none() && !dequeue_thread.is_finished() {
++            decoder_ready_notifier.wait_for(&mut decoder_lock, Duration::from_millis(50));
+         }
+     }
+ 
+diff --git a/alvr/graphics/src/lib.rs b/alvr/graphics/src/lib.rs
+index 52e7ad9c..94765140 100644
+--- a/alvr/graphics/src/lib.rs
++++ b/alvr/graphics/src/lib.rs
+@@ -359,6 +359,12 @@ impl GraphicsContext {
+         };
+     }
+ 
++    /// OrbitBox VR: waits for the GPU so that the app's context can read the textures just rendered.
++    pub fn finish(&self) {
++        self.make_current();
++        unsafe { self.gl_context.finish() };
++    }
++
+     /// # Safety
+     /// `buffer` must be a valid AHardwareBuffer.
+     /// `texture` must be a valid GL texture.

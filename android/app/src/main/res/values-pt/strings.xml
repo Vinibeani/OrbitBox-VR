@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home">Início</string>
+    <string name="settings">Ajustes</string>
+    <string name="diagnostics">Diagnóstico</string>
+
+    <string name="searching_pc">Procurando seu PC</string>
+    <string name="searching_pc_help">Abra o OrbitBox VR no PC e conecte o cabo USB ou use a mesma rede Wi-Fi.</string>
+    <string name="ready_cable">Conectado pelo cabo</string>
+    <string name="ready_cable_help">Clique em Iniciar VR no PC. O celular entra em VR sozinho.</string>
+    <string name="ready_wifi">%1$s está nesta rede</string>
+    <string name="ready_wifi_help">Entre em VR aqui e clique em Iniciar VR no PC.</string>
+    <string name="enter_vr">Entrar em VR</string>
+    <string name="developer_options">Abrir Opções do desenvolvedor</string>
+    <string name="connection">Conexão</string>
+    <string name="cable">Cabo USB</string>
+    <string name="status_usb_ready">Conexão de dados e depuração USB ligadas.</string>
+    <string name="status_usb_no_debugging">O cabo está conectado, mas a depuração USB está desligada. Ligue em Opções do desenvolvedor para jogar pelo cabo.</string>
+    <string name="status_usb_no_cable">Sem conexão de dados. Use um cabo que transmita dados, não só energia.</string>
+    <string name="status_wifi">Este celular é %1$s</string>
+    <string name="status_no_wifi">Não conectado</string>
+    <string name="computers">Computadores</string>
+    <string name="by_cable">Pelo cabo</string>
+    <string name="by_wifi">Pelo Wi-Fi</string>
+    <string name="last_session">Última sessão: %1$s a %2$d fps, %3$d ms de atraso</string>
+    <string name="forget_computers">Limpar histórico</string>
+    <string name="crash_found">O OrbitBox VR fechou inesperadamente da última vez. O relatório está só neste celular. Para compartilhar, use Exportar diagnóstico.</string>
+
+    <string name="image">Imagem</string>
+    <string name="quality">Tamanho da imagem</string>
+    <string name="quality_help">Maior é mais nítida e exige mais do PC e da conexão. Vale na próxima vez que você entrar em VR.</string>
+    <string name="quality_light">Leve</string>
+    <string name="quality_normal">Da tela</string>
+    <string name="quality_sharp">Nítida</string>
+    <string name="brightness">Brilho máximo em VR</string>
+    <string name="tracking">Movimento da cabeça</string>
+    <string name="sensor">Sensor de movimento</string>
+    <string name="calibrate">Calibrar (3 segundos)</string>
+    <string name="calibrate_help">Calibre se a visão girar sozinha. Antes, apoie o celular na mesa.</string>
+    <string name="calibrated">Calibrado</string>
+    <string name="calibrate_hold">Deixe o celular parado na mesa…</string>
+    <string name="calibrate_moved">O celular se mexeu. Apoie na mesa e tente de novo.</string>
+    <string name="calibrate_no_sensor">Este celular não entregou dados do giroscópio.</string>
+    <string name="calibrate_not_needed">Este celular já corrige o sensor sozinho. Não há o que fazer.</string>
+    <string name="smoothing">Suavização</string>
+    <string name="smoothing_help">Reduz pequenos tremores. Forte acrescenta um pouco de atraso aos movimentos lentos.</string>
+    <string name="drift">Correção de desvio</string>
+    <string name="drift_help">Evita que a visão gire sozinha com a cabeça parada.</string>
+    <string name="off">Não</string>
+    <string name="light">Leve</string>
+    <string name="normal">Normal</string>
+    <string name="strong">Forte</string>
+    <string name="posture">Posição</string>
+    <string name="posture_help">Em pé coloca seus olhos a 1,5 m no jogo.</string>
+    <string name="seated">Sentado</string>
+    <string name="standing">Em pé</string>
+    <string name="tracker">Filtro de movimento</string>
+    <string name="tracker_help">A suavização e a correção de desvio só funcionam com o filtro OrbitBox.</string>
+    <string name="vibrate">Vibrar ao centralizar</string>
+    <string name="lenses">Lentes</string>
+    <string name="lenses_help">Use as medidas do seu visor ou leia o QR code dele dentro do VR.</string>
+    <string name="lens_custom">Usar minhas medidas</string>
+    <string name="lens_custom_help">Desligado, vale o QR code do visor.</string>
+    <string name="lens_ipd">Distância entre as lentes: %1$.0f mm</string>
+    <string name="lens_screen">Da lente à tela: %1$.0f mm</string>
+    <string name="lens_fov">Campo de visão por lado: %1$.0f°</string>
+    <string name="lens_k1">Distorção k1: %1$.2f</string>
+    <string name="lens_k2">Distorção k2: %1$.2f</string>
+    <string name="lens_center">Celular centralizado no visor</string>
+    <string name="lens_center_help">Para visores que seguram o celular com presilha de mola.</string>
+    <string name="reset_lenses">Restaurar medidas padrão</string>
+    <string name="app">Aplicativo</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Do celular</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="reset_all">Restaurar todos os ajustes</string>
+    <string name="reset_all_question">Voltar aos ajustes e às lentes originais? Os computadores e a calibração do sensor continuam.</string>
+    <string name="reset">Restaurar</string>
+    <string name="close">Fechar</string>
+
+    <string name="diagnostics_help">Se o VR não iniciar, procure um ponto vermelho.</string>
+    <string name="check_cable_ok">Transmitindo dados</string>
+    <string name="check_debugging">Depuração USB</string>
+    <string name="check_debugging_ok">Ligada</string>
+    <string name="check_debugging_off">Desligada. Só é necessária para jogar pelo cabo.</string>
+    <string name="check_pc">PC nesta rede</string>
+    <string name="check_pc_missing">Não encontrado. Só é necessário no Wi-Fi: escolha Wi-Fi no OrbitBox VR do PC e permita o programa no firewall.</string>
+    <string name="phone">Celular</string>
+    <string name="check_sensor_uncalibrated">Funcionando, sem calibração</string>
+    <string name="check_decoder">Decodificadores de vídeo</string>
+    <string name="check_decoder_missing">Este celular não decodifica H.264.</string>
+    <string name="check_battery">Economia de bateria</string>
+    <string name="check_battery_ok">Desligada</string>
+    <string name="check_battery_saver">Ligada. Ela deixa o celular mais lento; desligue para jogar.</string>
+    <string name="records">Registros</string>
+    <string name="record">Mostrar e gravar medições em VR</string>
+    <string name="record_help">Grava uma linha por segundo em um arquivo neste celular. Nada é enviado.</string>
+    <string name="export">Exportar diagnóstico</string>
+    <string name="about">Sobre</string>
+    <string name="credits">Autor: Marcos Vinicius Beani de Oliveira. github.com/Vinibeani/OrbitBox-VR</string>
+
+    <string name="back">Sair do VR</string>
+    <string name="menu_recenter">Centralizar</string>
+    <string name="menu_recenter_full">Centralizar direção e inclinação</string>
+    <string name="menu_lenses">Ajustar lentes</string>
+    <string name="menu_scan_qr">Ler o QR code do visor</string>
+    <string name="recentered">Visão centralizada</string>
+    <string name="recenter_failed">Não foi possível centralizar: ainda não há posição válida da cabeça</string>
+
+    <string-array name="hud_texts">
+        <item>Procurando seu PC\nClique em Iniciar VR no OrbitBox VR</item>
+        <item>Sem rede\nConecte o cabo USB ou ligue o Wi-Fi</item>
+        <item>PC encontrado\nConectando</item>
+        <item>Conectado\nA imagem aparece em instantes</item>
+        <item>O SteamVR está reiniciando\nAguarde</item>
+        <item>O PC desconectou\nProcurando de novo</item>
+        <item>Não foi possível conectar\nVeja o OrbitBox VR no PC</item>
+    </string-array>
+</resources>

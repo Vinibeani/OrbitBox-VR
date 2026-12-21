@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <android.opengl.GLSurfaceView
+        android:id="@+id/surface_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <View
+        android:layout_width="@dimen/alignment_marker_thickness"
+        android:layout_height="@dimen/alignment_marker_height"
+        android:layout_gravity="bottom|center_horizontal"
+        android:background="@color/alignment_marker_color" />
+
+    <!-- Shown by a tap, gone three seconds later: nothing may cover the image in the viewer. -->
+    <LinearLayout
+        android:id="@+id/controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/controls_back"
+        android:orientation="horizontal"
+        android:padding="4dp">
+
+        <ImageButton
+            android:id="@+id/vr_leave"
+            style="@style/UiButton"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_close" />
+
+        <ImageButton
+            android:id="@+id/vr_recenter"
+            style="@style/UiButton"
+            android:contentDescription="@string/menu_recenter"
+            android:src="@drawable/ic_recenter" />
+
+        <ImageButton
+            android:id="@+id/vr_lenses"
+            style="@style/UiButton"
+            android:contentDescription="@string/menu_lenses"
+            android:src="@drawable/ic_lens" />
+
+        <ImageButton
+            android:id="@+id/vr_more"
+            style="@style/UiButton"
+            android:contentDescription="@string/settings"
+            android:src="@drawable/ic_settings" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/diagnostics"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:background="#80000000"
+        android:fontFamily="monospace"
+        android:padding="4dp"
+        android:textColor="#FFFFFF"
+        android:textSize="11sp"
+        android:visibility="gone" />
+</FrameLayout>

@@ -1,0 +1,93 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      KEYSTORE: { required: false }
+      STORE: { required: false }
+      KEY: { required: false }
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android app
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Head tracking tests
+        run: |
+          g++ -std=c++17 -O2 -I app/src/main/cpp ../tests/native/tracking_test.cpp -o /tmp/tracking_test
+          /tmp/tracking_test
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Toolchain
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;26.1.10909125" >/dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.1.10909125" >> "$GITHUB_ENV"
+          rustup target add aarch64-linux-android
+          cargo install --locked cargo-ndk@3.5.4 cbindgen@0.29.0
+
+      - name: ALVR client and Cardboard
+        run: bash prepare-alvr-deps.sh
+
+      # Without the three secrets the APK is signed with the public development key.
+      - name: Check, test and build
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+          Store: ${{ secrets.STORE }}
+          Key: ${{ secrets.KEY }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then base64 -d <<<"$KEYSTORE" > app/orbitbox-release.keystore; fi
+          chmod +x ./gradlew
+          ./gradlew spotlessCheck :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OrbitBoxVR-android
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+  windows:
+    name: Windows installer
+    needs: android
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: OrbitBoxVR-android
+          path: apk
+
+      - name: Build and test
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # build.ps1 checks the SHA-256 of this file.
+          Invoke-WebRequest -UseBasicParsing -OutFile streamer.zip `
+            https://github.com/alvr-org/ALVR/releases/download/v20.14.1/alvr_streamer_windows.zip
+          $apk = (Get-ChildItem apk\*.apk).FullName
+          .\windows\build.ps1 -Streamer streamer.zip -Apk $apk -Repository $env:GITHUB_REPOSITORY
+          .\windows\test-installer.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OrbitBoxVR
+          path: dist/
+          if-no-files-found: error

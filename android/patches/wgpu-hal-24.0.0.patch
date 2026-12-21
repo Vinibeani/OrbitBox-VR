@@ -1,0 +1,30 @@
+diff -ru a/src/gles/egl.rs b/src/gles/egl.rs
+--- a/src/gles/egl.rs	2006-07-23 22:21:28.000000000 -0300
++++ b/src/gles/egl.rs	2026-12-19 15:55:16.814694200 -0300
+@@ -639,11 +639,15 @@
+         gl_context_attributes.extend(&context_attributes);
+         gles_context_attributes.extend(&context_attributes);
+ 
++        // OrbitBox VR: share objects with the context the app has current on this thread, so that the
++        // textures it passes to ALVR exist in this context too.
++        let share_context = egl.get_current_context();
++
+         let context = if supports_opengl {
+-            egl.create_context(display, config, None, &gl_context_attributes)
++            egl.create_context(display, config, share_context, &gl_context_attributes)
+                 .or_else(|_| {
+                     egl.bind_api(khronos_egl::OPENGL_ES_API).unwrap();
+-                    egl.create_context(display, config, None, &gles_context_attributes)
++                    egl.create_context(display, config, share_context, &gles_context_attributes)
+                 })
+                 .map_err(|e| {
+                     crate::InstanceError::with_source(
+@@ -652,7 +656,7 @@
+                     )
+                 })
+         } else {
+-            egl.create_context(display, config, None, &gles_context_attributes)
++            egl.create_context(display, config, share_context, &gles_context_attributes)
+                 .map_err(|e| {
+                     crate::InstanceError::with_source(
+                         String::from("unable to create GLES 3.x context"),

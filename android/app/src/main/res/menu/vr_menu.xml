@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_recenter_full"
+        android:title="@string/menu_recenter_full" />
+    <item
+        android:id="@+id/menu_scan_qr"
+        android:title="@string/menu_scan_qr" />
+</menu>

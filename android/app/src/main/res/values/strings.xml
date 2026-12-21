@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OrbitBox VR</string>
+    <string name="home">Home</string>
+    <string name="settings">Settings</string>
+    <string name="diagnostics">Diagnostics</string>
+
+    <string name="searching_pc">Looking for your PC</string>
+    <string name="searching_pc_help">Open OrbitBox VR on the PC, then plug in the USB cable or use the same Wi-Fi network.</string>
+    <string name="ready_cable">Connected by cable</string>
+    <string name="ready_cable_help">Press Start VR on the PC. The phone opens VR by itself.</string>
+    <string name="ready_wifi">%1$s is on this network</string>
+    <string name="ready_wifi_help">Enter VR here and press Start VR on the PC.</string>
+    <string name="enter_vr">Enter VR</string>
+    <string name="developer_options">Open Developer options</string>
+    <string name="connection">Connection</string>
+    <string name="cable">USB cable</string>
+    <string name="status_usb_ready">Data connection and USB debugging are on.</string>
+    <string name="status_usb_no_debugging">The cable is connected, but USB debugging is off. Turn it on in Developer options to play over the cable.</string>
+    <string name="status_usb_no_cable">No data connection. Use a cable that carries data, not only power.</string>
+    <string name="status_wifi">This phone is %1$s</string>
+    <string name="status_no_wifi">Not connected</string>
+    <string name="computers">Computers</string>
+    <string name="by_cable">By cable</string>
+    <string name="by_wifi">By Wi-Fi</string>
+    <string name="last_session">Last session: %1$s at %2$d fps, %3$d ms of delay</string>
+    <string name="forget_computers">Clear history</string>
+    <string name="crash_found">OrbitBox VR closed unexpectedly last time. The report is only on this phone. To share it, use Export diagnostics.</string>
+
+    <string name="image">Image</string>
+    <string name="quality">Image size</string>
+    <string name="quality_help">Larger is sharper and asks more of the PC and the connection. Takes effect the next time you enter VR.</string>
+    <string name="quality_light">Light</string>
+    <string name="quality_normal">Screen</string>
+    <string name="quality_sharp">Sharp</string>
+    <string name="brightness">Maximum brightness in VR</string>
+    <string name="tracking">Head tracking</string>
+    <string name="sensor">Motion sensor</string>
+    <string name="calibrate">Calibrate (3 seconds)</string>
+    <string name="calibrate_help">Calibrate if the view turns by itself. Put the phone on a table first.</string>
+    <string name="calibrated">Calibrated</string>
+    <string name="calibrate_hold">Keep the phone still on the table…</string>
+    <string name="calibrate_moved">The phone moved. Put it on a table and try again.</string>
+    <string name="calibrate_no_sensor">This phone did not deliver gyroscope data.</string>
+    <string name="calibrate_not_needed">This phone corrects the sensor by itself. Nothing to do.</string>
+    <string name="smoothing">Smoothing</string>
+    <string name="smoothing_help">Steadies small tremors. Strong adds a little delay to slow movements.</string>
+    <string name="drift">Drift correction</string>
+    <string name="drift_help">Keeps the view from turning by itself while your head is still.</string>
+    <string name="off">Off</string>
+    <string name="light">Light</string>
+    <string name="normal">Normal</string>
+    <string name="strong">Strong</string>
+    <string name="posture">Position</string>
+    <string name="posture_help">Standing puts your eyes at 1.5 m in the game.</string>
+    <string name="seated">Seated</string>
+    <string name="standing">Standing</string>
+    <string name="tracker">Motion filter</string>
+    <string name="tracker_help">Smoothing and drift correction only work with the OrbitBox filter.</string>
+    <string name="tracker_own" translatable="false">OrbitBox</string>
+    <string name="tracker_cardboard" translatable="false">Cardboard</string>
+    <string name="vibrate">Vibrate when recentering</string>
+    <string name="lenses">Lenses</string>
+    <string name="lenses_help">Use the measurements of your viewer, or scan its QR code inside VR.</string>
+    <string name="lens_custom">Use my own measurements</string>
+    <string name="lens_custom_help">When off, the viewer\'s QR code is used.</string>
+    <string name="lens_ipd">Distance between lenses: %1$.0f mm</string>
+    <string name="lens_screen">Lens to screen: %1$.0f mm</string>
+    <string name="lens_fov">Field of view per side: %1$.0f°</string>
+    <string name="lens_k1">Distortion k1: %1$.2f</string>
+    <string name="lens_k2">Distortion k2: %1$.2f</string>
+    <string name="lens_center">Phone centered in the viewer</string>
+    <string name="lens_center_help">For viewers that hold the phone with a spring clamp.</string>
+    <string name="reset_lenses">Restore standard measurements</string>
+    <string name="app">App</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="reset_all">Restore all settings</string>
+    <string name="reset_all_question">Go back to the original settings and lenses? Your computers and the sensor\'s calibration stay.</string>
+    <string name="reset">Restore</string>
+    <string name="close">Close</string>
+
+    <string name="diagnostics_help">If VR does not start, look for a red dot.</string>
+    <string name="check_cable_ok">Carrying data</string>
+    <string name="check_debugging">USB debugging</string>
+    <string name="check_debugging_ok">On</string>
+    <string name="check_debugging_off">Off. Only needed to play over the cable.</string>
+    <string name="check_wifi" translatable="false">Wi-Fi</string>
+    <string name="check_pc">PC on this network</string>
+    <string name="check_pc_missing">Not heard. Only needed for Wi-Fi: choose Wi-Fi in OrbitBox VR on the PC and allow it in the firewall.</string>
+    <string name="phone">Phone</string>
+    <string name="check_sensor_uncalibrated">Working, not calibrated</string>
+    <string name="check_decoder">Video decoders</string>
+    <string name="check_decoder_missing">This phone cannot decode H.264.</string>
+    <string name="check_battery">Battery saver</string>
+    <string name="check_battery_ok">Off</string>
+    <string name="check_battery_saver">On. It slows the phone down; turn it off to play.</string>
+    <string name="records">Records</string>
+    <string name="record">Show and record measurements in VR</string>
+    <string name="record_help">Writes one line per second to a file on this phone. Nothing is sent.</string>
+    <string name="export">Export diagnostics</string>
+    <string name="about">About</string>
+    <string name="credits">Author: Marcos Vinicius Beani de Oliveira. github.com/Vinibeani/OrbitBox-VR</string>
+
+    <string name="back">Leave VR</string>
+    <string name="menu_recenter">Recenter</string>
+    <string name="menu_recenter_full">Recenter direction and tilt</string>
+    <string name="menu_lenses">Adjust lenses</string>
+    <string name="menu_scan_qr">Scan the viewer\'s QR code</string>
+    <string name="recentered">View recentered</string>
+    <string name="recenter_failed">Could not recenter: no valid head position yet</string>
+
+    <!-- In the viewer, before the image arrives. Order of orbitbox::HudState. -->
+    <string-array name="hud_texts">
+        <item>Looking for your PC\nPress Start VR in OrbitBox VR</item>
+        <item>No network\nPlug in the USB cable or turn on Wi-Fi</item>
+        <item>PC found\nConnecting</item>
+        <item>Connected\nThe image will appear soon</item>
+        <item>SteamVR is restarting\nPlease wait</item>
+        <item>The PC disconnected\nLooking for it again</item>
+        <item>Could not connect\nSee OrbitBox VR on the PC</item>
+    </string-array>
+</resources>
