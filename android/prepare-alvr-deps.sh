@@ -12,8 +12,21 @@ CARDBOARD_COMMIT=13bc289daaf89e77fea76c616a15d85e7b2e91aa
 WGPU_HAL=wgpu-hal-24.0.0
 WGPU_HAL_SHA256=5a782e5056b060b0b4010881d1decddd059e44f2ecd01e2db2971b48ad3627e5
 
+JSON_COMMIT=ee32bfc1c263900d5c31cf8a8c5429048719e42a
+
+# A copy uploaded without git has these two folders empty: fetch them at the pinned commits.
+fetch() {
+    if [ -n "$(ls -A "$1" 2>/dev/null)" ]; then return; fi
+    rm -rf "$1"
+    git init -q "$1"
+    git -C "$1" fetch -q --depth 1 "$2" "$3"
+    git -C "$1" checkout -q FETCH_HEAD
+}
+fetch ALVR https://github.com/alvr-org/ALVR.git "$ALVR_COMMIT"
+fetch third_party/json https://github.com/nlohmann/json.git "$JSON_COMMIT"
+
 if [ "$(git -C ALVR rev-parse HEAD)" != "$ALVR_COMMIT" ]; then
-    echo "ALVR submodule is not at v20.14.1; run: git submodule update --init" >&2
+    echo "ALVR is not at v20.14.1; run: git submodule update --init" >&2
     exit 1
 fi
 git -C ALVR submodule update --init --depth 1 openvr
